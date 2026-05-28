@@ -1,0 +1,94 @@
+﻿@model List<Employee>
+
+    <div>
+
+    <a asp-controller="Employees" asp-action="Create">
+        Create Employee
+</a>
+
+
+        
+    <table class="table">
+
+        <thead>
+            <tr>
+                <th scope="col">Id</th>
+                <th scope="col">Name</th>
+                <th scope="col">Surname</th>
+               
+                <th scope="col">Position Id</th>
+            </tr>
+        </thead>
+
+        <tbody>
+
+            @foreach (Employee employee in Model)
+            {
+                <tr>
+
+                    <th scope="row">employee.Id</th>
+
+                    <td>@employee.Name</td>
+
+
+                    <td>@employee.Surname</td>
+
+                 
+                    
+                    <td>@employee.Position Id</td>
+
+                    <td>
+
+                        <a class="btn btn-warning"
+                               asp-controller="Employees"
+                               asp-action="Update"
+                               asp-route-id="@employee.Id">
+                            Update
+                        </a>
+
+                    </td>
+
+                    <td>
+
+                        @if (employee.IsDeleted)
+                        {
+                            <form asp-controller="Employees"
+                                  asp-action="Restore"
+                                  asp-route-id="@employee.Id">
+
+                                <button type="submit"
+                                        class="btn btn-success">
+                                    Restore
+                                </button>
+
+                            </form>
+                        }
+                        else
+                        {
+                            <form asp-controller="Employees"
+                                  asp-action="Delete"
+                                  asp-route-id="@employee.Id">
+
+                                <button type="submit"
+                                        class="btn btn-danger">
+                                    Delete
+                                </button>
+
+                            </form>
+                        }
+
+                    </td>
+
+                </tr>
+            }
+
+        </tbody>
+
+    </table>
+
+
+
+
+
+
+    </div

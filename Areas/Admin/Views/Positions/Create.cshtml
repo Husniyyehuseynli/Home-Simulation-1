@@ -1,0 +1,22 @@
+﻿@using Home_Simulation_1.ViewModels.Position
+
+@model CreatePositionVM
+
+
+<form asp-controller="Positions" asp-action="Create" method="post">
+
+    <div class="form-group">
+
+        <label>Position Name</label>
+
+        <input asp-for="Name" class="form-control" placeholder="Enter position" />
+
+        <span asp-validation-for="Name" class="text-danger"></span>
+
+    </div>
+
+    <button type="submit" class="btn btn-primary mt-3">
+        Create
+    </button>
+
+</form>

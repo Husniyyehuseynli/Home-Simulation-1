@@ -1,0 +1,111 @@
+﻿@using Home_Simulation_1.Entities
+@model Employee
+
+<div class="page-heading header-text">
+    <div class="container">
+        <div class="row">
+            <div class="col-lg-12">
+                <h3>@Model.Name</h3>
+                <span class="breadcrumb">
+                    <a asp-controller="Home" asp-action="Index">Home</a> >
+                    <a asp-controller="Home" asp-action="Index">Shop</a> >
+                    @Model.Name
+                </span>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="single-product section">
+    <div class="container">
+        <div class="row">
+
+            <div class="col-lg-6">
+                <div class="left-image">
+                    <img src="~/uploads/products/@Model.ImageUrl" alt="" />
+                </div>
+            </div>
+
+            <div class="col-lg-6 align-self-center">
+
+                <h4>@Model.Name</h4>
+
+                <span class="price">$@Model.Name </span>
+
+                <p>@Model.Surname </p>
+
+                <form id="qty" action="#">
+                    <input type="number" class="form-control" placeholder="1" />
+                    <button type="submit">
+                        <i class="fa fa-shopping-bag"></i> ADD TO CART
+                    </button>
+                </form>
+
+                <ul>
+                    <li><span>Game ID:</span> @Model.Position Id</li>
+                    <li>
+                        <span>Category:</span>
+                        <a href="#">@Model.Position.Name</a>
+                    </li>
+                </ul>
+
+            </div>
+
+            <div class="col-lg-12">
+                <div class="sep"></div>
+            </div>
+
+        </div>
+    </div>
+</div>
+
+<div class="more-info">
+    <div class="container">
+        <div class="row">
+
+            <div class="col-lg-12">
+
+                <div class="tabs-content">
+
+                    <div class="nav-wrapper">
+                        <ul class="nav nav-tabs">
+
+                           
+                        
+
+                        </ul>
+                    </div>
+
+                    <div class="tab-content">
+
+                        <div class="tab-pane fade show active"
+                             id="description">
+
+                           
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+    </div>
+</div>
+
+<div class="section categories related-games">
+    <div class="container">
+        <div class="row">
+
+            <div class="col-lg-6">
+                <div class="section-heading">
+                    <h6>Related</h6>
+                    <h2>Related Items</h2>
+                </div>
+            </div>
+
+        </div>
+    </div>
+</div>

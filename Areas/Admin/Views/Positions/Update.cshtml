@@ -1,0 +1,24 @@
+﻿@using GameLuxBPA101.Areas.Admin.ViewModels.Employee
+@model UpdateEmployeeVM 
+
+<form asp-controller="Position" asp-action="Update" method="post">
+
+    <input type="hidden" asp-for="Id" />
+
+    <div class="form-group">
+        <label for="name">Position Name</label>
+
+        <input asp-for="Name"
+               type="text"
+               class="form-control"
+               id="name"
+               placeholder="Enter position">
+
+        <span asp-validation-for="Name"></span>
+    </div>
+
+    <button type="submit" class="btn btn-primary">
+        Update
+    </button>
+
+</form>

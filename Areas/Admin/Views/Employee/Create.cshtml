@@ -1,0 +1,69 @@
+﻿@model CreateEmployeeVM
+
+<div>
+    <h2>Create Employee</h2>
+
+    <form asp-controller="Employee"
+          asp-action="Create"
+          method="post"
+          enctype="multipart/form-data">
+
+        <div class="form-group">
+            <label for="name">Employee Name</label>
+            <input asp-for="Name"
+                   type="text"
+                   class="form-control"
+                   id="name"
+                   placeholder="Enter Name">
+
+            <span asp-validation-for="Name"></span>
+        </div>
+
+        <div class="form-group">
+            <label for="surname">Surname</label>
+            <input asp-for="Surname"
+                   type="text"
+                   class="form-control"
+                   id="surname"
+                   placeholder="Enter Surname">
+
+            <span asp-validation-for="Surname"></span>
+        </div>
+
+        <div class="form-group">
+            <label for="ImageFile">Select Image</label>
+            <input asp-for="ImageFile"
+                   type="file"
+                   class="form-control"
+                   id="ImageFile">
+
+            <span asp-validation-for="ImageFile"></span>
+        </div>
+
+        <div class="form-group">
+            <label for="PositionId">Position</label>
+
+            <select asp-for="PositionId"
+                    class="form-select"
+                    id="PositionId">
+
+                <option disabled selected>Select position</option>
+
+                @foreach (Position position in ViewBag.Positions)
+                {
+                    <option value="@position.Id">
+                        @position.Name
+                    </option>
+                }
+
+            </select>
+
+            <span asp-validation-for="PositionId"></span>
+        </div>
+
+        <button type="submit" class="btn btn-primary">
+            Create
+        </button>
+
+    </form>
+</div>
